@@ -1,27 +1,37 @@
-# .
+# Bookmarker
 
-This template should help get you started developing with Vue 3 in Vite.
+A small Vue 3 app for browsing sports leagues. It loads leagues from
+[TheSportsDB](https://www.thesportsdb.com/) and lets you filter them by name,
+sport, and country.
 
-## Recommended IDE Setup
+## Features
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+- Search leagues by name
+- Filter by sport and country (with country flags)
+- Loading and error states while fetching data
+- Clean architecture: domain entities, API clients, Pinia stores, and UI components
 
-## Recommended Browser Setup
+## Tech Stack
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+- [Vue 3](https://vuejs.org/) + `<script setup>` and TypeScript
+- [Vite](https://vite.dev/) build tooling
+- [Pinia](https://pinia.vuejs.org/) for state management
+- [Tailwind CSS](https://tailwindcss.com/) for styling
+- [Vitest](https://vitest.dev/) for unit tests
+- ESLint, oxlint, and Prettier for linting and formatting
 
-## Type Support for `.vue` Imports in TS
+## Project Structure
 
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
-
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
+```
+src/
+├── core/
+│   ├── api/         # HTTP clients for TheSportsDB endpoints
+│   └── entities/    # Domain types (league, sport, country, season)
+├── stores/          # Pinia stores (leagues, sports, countries)
+├── composables/     # Reusable composition functions
+├── components/      # UI components (filters, list, inputs)
+└── views/           # Page-level components
+```
 
 ## Project Setup
 
@@ -47,8 +57,13 @@ pnpm build
 pnpm test:unit
 ```
 
-### Lint with [ESLint](https://eslint.org/)
+### Lint and Format
 
 ```sh
 pnpm lint
+pnpm format
 ```
+
+## Recommended IDE Setup
+
+[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
